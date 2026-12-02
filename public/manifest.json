@@ -1,0 +1,52 @@
+{
+  "background_color": "#34652a",
+  "description": "تطبيق متكامل للقرآن الكريم بالخط العثماني بصوت 18 شيخاً مع التجويد الملون والتفسير وأذان المسجد الحرام بصوت الشيخ علي ملا ومواقيت الصلاة والتاريخ الهجري والأذكار.",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "نور التلاوة",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "نور التلاوة",
+  "start_url": "/",
+  "theme_color": "#0F5132",
+  "icons": [
+    {
+      "src": "https://noor-tilawah.onrender.com/pwa-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "isSquare": true,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 192,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": true
+    },
+    {
+      "src": "https://noor-tilawah.onrender.com/icon.svg",
+      "type": "image/svg+xml",
+      "isSquare": false,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    },
+    {
+      "src": "https://noor-tilawah.onrender.com/apple-touch-icon.png",
+      "type": "image/png",
+      "sizes": "180x180",
+      "isSquare": true,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 180,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ]
+}
