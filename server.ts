@@ -78,7 +78,20 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  // Serve static public files (PWA icons, manifest assets, assetlinks.json) in dev
+  // Serve .well-known explicitly so Digital Asset Links (assetlinks.json) works in production
+  app.use(
+    '/.well-known',
+    express.static(path.resolve(__dirname, 'public', '.well-known'), {
+      dotfiles: 'allow',
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('.json')) {
+          res.setHeader('Content-Type', 'application/json');
+        }
+      },
+    })
+  );
+
+  // Serve static public files (PWA icons, manifest assets, assetlinks.json)
   app.use(express.static(path.resolve(__dirname, 'public')));
 
   // 1. Per-ayah Quran recitation audio proxy (18 verified Sheikhs, zero CORS)
