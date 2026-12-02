@@ -1,12 +1,8 @@
-[
-  {
-    "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "app.nooraltilawah.quran",
-      "sha256_cert_fingerprints": [
-        "REPLACE_WITH_YOUR_GOOGLE_PLAY_APP_SIGNING_SHA256_FINGERPRINT"
-      ]
-    }
-  }
-]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.onrender.noor_tilawah.twa",
+        "sha256_cert_fingerprints": ["95:8F:57:B2:D2:74:51:67:2A:43:8D:81:4B:E5:AD:21:3A:AB:BF:AC:AF:47:CA:4B:8D:C6:7D:8F:ED:8F:B1:8F"]
+      }
+    }]
