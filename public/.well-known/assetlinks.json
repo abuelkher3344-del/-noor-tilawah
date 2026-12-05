@@ -2,7 +2,7 @@
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
-        "package_name": "com.onrender.noor_tilawah.twa",
-        "sha256_cert_fingerprints": ["95:8F:57:B2:D2:74:51:67:2A:43:8D:81:4B:E5:AD:21:3A:AB:BF:AC:AF:47:CA:4B:8D:C6:7D:8F:ED:8F:B1:8F"]
+        "package_name": "io.github.abuelkher3344_del.twa",
+        "sha256_cert_fingerprints": ["E1:BF:9D:3A:E9:7B:24:DA:64:40:82:7E:D0:1C:9B:1D:4B:C4:D9:B1:EE:8C:2A:95:25:94:19:E9:05:DC:2E:2F"]
       }
-    }]
+    }
