@@ -66,7 +66,7 @@ export function PWAInstallButton({onOpenGuide}: PWAInstallButtonProps) {
 export function PWAInstallModal({open, onClose}: PWAInstallModalProps) {
   const {isInstallable, isInstalled, isIOS, install} = usePWAInstall();
   const [tab, setTab] = useState<'install' | 'playstore'>('install');
-  const [packageId, setPackageId] = useState('com.onrender.noor_tilawah.twa');
+  const [packageId, setPackageId] = useState('io.github.abuelkher3344_del.twa');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   if (!open) return null;
