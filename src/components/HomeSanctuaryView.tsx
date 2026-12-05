@@ -17,7 +17,10 @@ import {
 import type {CityOption} from '../data/islamicContent';
 import type {Reciter} from '../data/reciters';
 import {getAudioUrl, RECITERS} from '../data/reciters';
+import heroHaramImage from '../assets/images/home_haram_hero_1796212809801.jpg';
+import lanternSanctuaryImage from '../assets/images/home_lantern_sanctuary_1796212810821.jpg';
 import {SURAHS} from '../data/surahs';
+import {getAdhanUrl} from '../services/quranApi';
 import {toArabicDigits} from '../utils/arabic';
 import type {PrayerTimesPayload} from './PrayerAndAdhanView';
 import {computeNextPrayer} from './PrayerAndAdhanView';
@@ -26,9 +29,8 @@ const LAST_READ_KEY = 'noor-altilawah-last-read-v1';
 const TASBIH_STORAGE_KEY = 'noor-altilawah-tasbih-total-v1';
 const KHATMAH_STORAGE_KEY = 'noor-altilawah-khatmah-juz-v1';
 
-const HERO_IMAGE = '/src/assets/images/home_haram_hero_1796212809801.jpg';
-const SANCTUARY_IMAGE =
-  '/src/assets/images/home_lantern_sanctuary_1796212810821.jpg';
+const HERO_IMAGE = heroHaramImage;
+const SANCTUARY_IMAGE = lanternSanctuaryImage;
 
 interface HomeSanctuaryViewProps {
   now: Date;
@@ -214,7 +216,7 @@ export function HomeSanctuaryView({
   }, [now]);
 
   const hijriDisplay = useMemo(() => {
-    if (prayerData?.date?.hijri) {
+    if (prayerData?.date?.hijri?.month?.ar) {
       const h = prayerData.date.hijri;
       return `${h.weekday.ar}، ${toArabicDigits(h.day)} ${h.month.ar} ${toArabicDigits(h.year)} هـ`;
     }
@@ -402,7 +404,7 @@ export function HomeSanctuaryView({
                   <button
                     type="button"
                     onClick={() =>
-                      togglePlayAudio('adhan', '/api/adhan?muezzin=mulla')
+                      togglePlayAudio('adhan', getAdhanUrl('mulla'))
                     }
                     className="inline-flex items-center gap-2.5 rounded-xl border border-white/25 bg-white/10 backdrop-blur-sm px-5 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >

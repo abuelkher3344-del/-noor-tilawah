@@ -18,15 +18,27 @@ import type {CityOption} from './data/islamicContent';
 import {ARAB_CITIES} from './data/islamicContent';
 import type {Reciter} from './data/reciters';
 import {RECITERS} from './data/reciters';
+import {fetchPrayerTimes, getAdhanUrl} from './services/quranApi';
 import {toArabicDigits} from './utils/arabic';
 
 type PrimaryTab = 'home' | 'mushaf' | 'prayers' | 'tajweed' | 'ibadah';
 
 const CITY_STORAGE_KEY = 'noor-altilawah-city-v1';
+const VALID_TABS: PrimaryTab[] = ['home', 'mushaf', 'prayers', 'tajweed', 'ibadah'];
+
+function getInitialTab(): PrimaryTab {
+  if (typeof window === 'undefined') return 'home';
+  const param = new URLSearchParams(window.location.search).get('tab');
+  if (param && VALID_TABS.includes(param as PrimaryTab)) {
+    return param as PrimaryTab;
+  }
+  return 'home';
+}
 
 export default function App() {
-  const [primaryTab, setPrimaryTab] = useState<PrimaryTab>('home');
+  const [primaryTab, setPrimaryTab] = useState<PrimaryTab>(getInitialTab);
   const [installModalOpen, setInstallModalOpen] = useState(false);
+  const privacyHref = `${import.meta.env.BASE_URL}privacy.html`;
 
   // Shared 18-Sheikh reciter state across Home, Mushaf, and Tajweed
   const [selectedReciter, setSelectedReciter] = useState<Reciter>(RECITERS[0]);
@@ -66,20 +78,20 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
 
-  // Fetch prayer times + Hijri date whenever city/GPS/method changes
+  // Fetch prayer times + Hijri date directly client-side whenever city/GPS/method changes
   useEffect(() => {
     let cancelled = false;
     setLoadingPrayers(true);
 
-    const url = gpsCoords
-      ? `/api/prayer-times?lat=${gpsCoords.lat}&lng=${gpsCoords.lng}&method=${methodId}`
-      : `/api/prayer-times?city=${encodeURIComponent(selectedCity.cityEn)}&country=${encodeURIComponent(selectedCity.countryEn)}&method=${methodId}`;
-
-    fetch(url)
-      .then(async (res) => {
-        if (!res.ok) throw new Error('تعذر جلب مواقيت الصلاة');
-        return res.json() as Promise<PrayerTimesPayload>;
-      })
+    fetchPrayerTimes({
+      lat: gpsCoords?.lat,
+      lng: gpsCoords?.lng,
+      city: selectedCity.cityEn,
+      country: selectedCity.countryEn,
+      method: methodId,
+      fallbackLat: selectedCity.lat,
+      fallbackLng: selectedCity.lng,
+    })
       .then((data) => {
         if (cancelled) return;
         setPrayerData(data);
@@ -105,7 +117,7 @@ export default function App() {
       if (pTime === hhmm && lastTriggeredPrayerRef.current !== key) {
         lastTriggeredPrayerRef.current = key;
         if (autoAdhanAudioRef.current) {
-          autoAdhanAudioRef.current.src = '/api/adhan?muezzin=mulla';
+          autoAdhanAudioRef.current.src = getAdhanUrl('mulla');
           autoAdhanAudioRef.current.play().catch(() => {});
         }
       }
@@ -151,7 +163,7 @@ export default function App() {
   }, [now]);
 
   const hijriDateText = useMemo(() => {
-    if (prayerData?.date?.hijri) {
+    if (prayerData?.date?.hijri?.month?.ar) {
       const h = prayerData.date.hijri;
       return `${h.weekday.ar}، ${toArabicDigits(h.day)} ${h.month.ar} ${toArabicDigits(h.year)} هـ`;
     }
@@ -300,14 +312,14 @@ export default function App() {
         )}
       </main>
 
-      {/* Quiet Editorial Footer */}
-      <footer className="hidden md:block border-t border-[#E5E0D5] mt-12">
-        <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-4 px-6 py-6 text-xs text-[#78716C]">
+      {/* Quiet Editorial Footer (Visible on both Mobile & Desktop for Privacy Policy compliance) */}
+      <footer className="border-t border-[#E5E0D5] mt-10 md:mt-12">
+        <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-4 px-4 sm:px-6 py-5 sm:py-6 text-xs text-[#78716C]">
           <span>
             نور التلاوة — القرآن الكريم بالخط العثماني بصوت ١٨ شيخاً وأذان الحرم
             المكي للشيخ علي أحمد ملا
           </span>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() => handleNavigateTab('mushaf')}
@@ -323,6 +335,13 @@ export default function App() {
             >
               الأذان والمواقيت
             </button>
+            <span aria-hidden="true">·</span>
+            <a
+              href={privacyHref}
+              className="hover:text-[#0F5132] hover:underline transition-colors"
+            >
+              سياسة الخصوصية
+            </a>
             <span aria-hidden="true">·</span>
             <button
               type="button"

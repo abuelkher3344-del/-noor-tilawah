@@ -192,6 +192,11 @@ export const RECITERS: Reciter[] = [
   },
 ];
 
+function pad3(n: number): string {
+  return String(n).padStart(3, '0');
+}
+
 export function getAudioUrl(reciterFolder: string, surah: number, ayah: number): string {
-  return `/api/audio?reciter=${encodeURIComponent(reciterFolder)}&surah=${surah}&ayah=${ayah}`;
+  const fileCode = `${pad3(surah)}${pad3(ayah)}.mp3`;
+  return `https://everyayah.com/data/${encodeURIComponent(reciterFolder)}/${fileCode}`;
 }

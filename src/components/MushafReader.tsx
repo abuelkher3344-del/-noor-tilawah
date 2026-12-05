@@ -20,6 +20,7 @@ import {toArabicDigits} from '../utils/arabic';
 import type {Reciter} from '../data/reciters';
 import {getAudioUrl, RECITERS} from '../data/reciters';
 import {SURAHS} from '../data/surahs';
+import {fetchSurahBundle} from '../services/quranApi';
 import type {TajweedRuleDef} from '../utils/tajweedParser';
 import {
   extractDistinctTajweedRules,
@@ -97,6 +98,7 @@ export function MushafReader({
   const [surahData, setSurahData] = useState<RichSurahData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
 
   // Reading preferences
   const [readerMode, setReaderMode] = useState<ReaderMode>('mushaf');
@@ -142,7 +144,7 @@ export function MushafReader({
     }
   }, [initialSurah, initialAyah]);
 
-  // Fetch complete Surah bundle (Uthmani + Tajweed + Muyassar + Jalalayn)
+  // Fetch complete Surah bundle directly client-side (Uthmani + Tajweed + Muyassar + Jalalayn)
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
@@ -152,11 +154,7 @@ export function MushafReader({
       audioRef.current.pause();
     }
 
-    fetch(`/api/surah?surah=${surahNum}`)
-      .then(async (res) => {
-        if (!res.ok) throw new Error('تعذر تحميل السورة الكريمة حالياً.');
-        return res.json() as Promise<RichSurahData>;
-      })
+    fetchSurahBundle(surahNum)
       .then((data) => {
         if (cancelled) return;
         setSurahData(data);
@@ -180,7 +178,7 @@ export function MushafReader({
     return () => {
       cancelled = true;
     };
-  }, [surahNum, initialSurah, initialAyah]);
+  }, [surahNum, initialSurah, initialAyah, retryCount]);
 
   const activeAyah = useMemo(() => {
     if (!surahData) return null;
@@ -268,7 +266,12 @@ export function MushafReader({
       audio.pause();
       setIsPlaying(false);
     } else {
-      if (!audio.src || !audio.src.includes(`surah=${surahNum}&ayah=${playingAyahNum}`)) {
+      const expectedUrl = getAudioUrl(
+        selectedReciter.folder,
+        surahNum,
+        playingAyahNum
+      );
+      if (!audio.src || audio.src !== expectedUrl) {
         playAyahNumber(playingAyahNum);
       } else {
         audio
@@ -768,8 +771,15 @@ export function MushafReader({
             )}
 
             {error && (
-              <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-center text-xs text-red-800">
-                {error}
+              <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-center text-xs text-red-800 space-y-2.5">
+                <div>{error}</div>
+                <button
+                  type="button"
+                  onClick={() => setRetryCount((c) => c + 1)}
+                  className="inline-flex items-center justify-center rounded-lg bg-[#0F5132] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0B3E26] transition-colors cursor-pointer"
+                >
+                  إعادة المحاولة
+                </button>
               </div>
             )}
 

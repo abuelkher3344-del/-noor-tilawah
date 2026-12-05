@@ -66,17 +66,22 @@ export function PWAInstallButton({onOpenGuide}: PWAInstallButtonProps) {
 export function PWAInstallModal({open, onClose}: PWAInstallModalProps) {
   const {isInstallable, isInstalled, isIOS, install} = usePWAInstall();
   const [tab, setTab] = useState<'install' | 'playstore'>('install');
-  const [packageId, setPackageId] = useState('app.nooraltilawah.quran');
+  const [packageId, setPackageId] = useState('com.onrender.noor_tilawah.twa');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   if (!open) return null;
 
-  const origin =
+  const basePath = import.meta.env.BASE_URL || './';
+  const resolvedBaseUrl =
     typeof window !== 'undefined'
-      ? window.location.origin
-      : 'https://noor-altilawah.app';
-  const host =
-    typeof window !== 'undefined' ? window.location.host : 'noor-altilawah.app';
+      ? new URL(basePath, window.location.href).href
+      : 'https://abuelkher3344-del.github.io/-noor-tilawah/';
+  const normalizedBaseUrl = resolvedBaseUrl.endsWith('/')
+    ? resolvedBaseUrl
+    : `${resolvedBaseUrl}/`;
+  const parsedBase = new URL(normalizedBaseUrl);
+  const host = parsedBase.host;
+  const startUrl = parsedBase.pathname;
 
   const twaManifestObj = {
     packageId,
@@ -87,12 +92,12 @@ export function PWAInstallModal({open, onClose}: PWAInstallModalProps) {
     themeColor: '#0F5132',
     themeColorDark: '#082E1C',
     navigationColor: '#0F5132',
-    backgroundColor: '#F8F7F4',
+    backgroundColor: '#F7F4EE',
     enableNotifications: true,
-    startUrl: '/',
-    iconUrl: `${origin}/pwa-512x512.png`,
-    maskableIconUrl: `${origin}/pwa-maskable-512x512.png`,
-    webManifestUrl: `${origin}/manifest.webmanifest`,
+    startUrl,
+    iconUrl: `${normalizedBaseUrl}pwa-512x512.png`,
+    maskableIconUrl: `${normalizedBaseUrl}pwa-maskable-512x512.png`,
+    webManifestUrl: `${normalizedBaseUrl}manifest.webmanifest`,
     appVersionName: '1.0.0',
     appVersionCode: 1,
     orientation: 'portrait',
@@ -101,7 +106,7 @@ export function PWAInstallModal({open, onClose}: PWAInstallModalProps) {
     },
   };
 
-  const bubblewrapCommand = `npx @bubblewrap/cli init --manifest="${origin}/manifest.webmanifest" && npx @bubblewrap/cli build`;
+  const bubblewrapCommand = `npx @bubblewrap/cli init --manifest="${normalizedBaseUrl}manifest.webmanifest" && npx @bubblewrap/cli build`;
 
   const handleDownloadTwa = () => {
     const blob = new Blob([JSON.stringify(twaManifestObj, null, 2)], {
@@ -131,7 +136,7 @@ export function PWAInstallModal({open, onClose}: PWAInstallModalProps) {
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <img
-              src="/pwa-192x192.png"
+              src={`${basePath}pwa-192x192.png`}
               alt="أيقونة نور التلاوة"
               className="h-12 w-12 rounded-xl border border-[#E7E5E0]"
             />
@@ -194,7 +199,7 @@ export function PWAInstallModal({open, onClose}: PWAInstallModalProps) {
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <a
-                  href={origin}
+                  href={normalizedBaseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F5132] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0B3E26] transition-colors whitespace-nowrap"
@@ -204,7 +209,7 @@ export function PWAInstallModal({open, onClose}: PWAInstallModalProps) {
                 </a>
                 <button
                   type="button"
-                  onClick={() => handleCopyText('app-url', origin)}
+                  onClick={() => handleCopyText('app-url', normalizedBaseUrl)}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5E0] bg-white px-3 py-2 text-xs font-medium text-[#141311] hover:border-[#0F5132] cursor-pointer whitespace-nowrap"
                 >
                   {copiedKey === 'app-url' ? (
@@ -294,7 +299,7 @@ export function PWAInstallModal({open, onClose}: PWAInstallModalProps) {
             {/* Direct Clickable Publishing & Monetization Links */}
             <div className="rounded-xl border border-[#E7E5E0] bg-[#FAF9F6] p-4 space-y-2.5">
               <div className="font-semibold text-[#141311]">
-                الروابط المباشرة للتحويل والنشر والربح (اضغط للدخول مباشرة):
+                الروابط المباشرة للتحويل والنشر على Google Play (اضغط للدخول مباشرة):
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <a
@@ -316,16 +321,16 @@ export function PWAInstallModal({open, onClose}: PWAInstallModalProps) {
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                 </a>
                 <a
-                  href="https://admob.google.com"
+                  href={`${normalizedBaseUrl}privacy.html`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between gap-2 rounded-lg border border-[#E7E5E0] bg-white px-3 py-2.5 font-medium text-[#141311] hover:border-[#0F5132] hover:text-[#0F5132] transition-colors"
                 >
-                  <span>3. حساب أرباح Google AdMob</span>
+                  <span>3. صفحة سياسة الخصوصية (Privacy)</span>
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                 </a>
                 <a
-                  href={`${origin}/manifest.webmanifest`}
+                  href={`${normalizedBaseUrl}manifest.webmanifest`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between gap-2 rounded-lg border border-[#E7E5E0] bg-white px-3 py-2.5 font-medium text-[#141311] hover:border-[#0F5132] hover:text-[#0F5132] transition-colors"

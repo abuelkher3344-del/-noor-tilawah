@@ -14,6 +14,8 @@ import {
   CALCULATION_METHODS,
   calculateQiblaBearing,
 } from '../data/islamicContent';
+import type {MuezzinId} from '../services/quranApi';
+import {getAdhanUrl} from '../services/quranApi';
 import {toArabicDigits} from '../utils/arabic';
 
 export interface PrayerTimesPayload {
@@ -142,9 +144,8 @@ export function PrayerAndAdhanView({
   now,
 }: PrayerAndAdhanViewProps) {
   const adhanAudioRef = useRef<HTMLAudioElement | null>(null);
-  const [muezzin, setMuezzin] = useState<'mulla' | 'mulla_old' | 'mulla_haram'>(
-    'mulla'
-  );
+  const loadedMuezzinRef = useRef<MuezzinId | null>(null);
+  const [muezzin, setMuezzin] = useState<MuezzinId>('mulla');
   const [adhanPlaying, setAdhanPlaying] = useState(false);
   const [adhanProgress, setAdhanProgress] = useState(0);
   const [adhanDuration, setAdhanDuration] = useState(0);
@@ -188,7 +189,7 @@ export function PrayerAndAdhanView({
   }, [now]);
 
   const hijriDisplay = useMemo(() => {
-    if (prayerData?.date?.hijri) {
+    if (prayerData?.date?.hijri?.month?.ar) {
       const h = prayerData.date.hijri;
       return `${h.weekday.ar}، ${toArabicDigits(h.day)} ${h.month.ar} ${toArabicDigits(h.year)} هـ`;
     }
@@ -231,26 +232,28 @@ export function PrayerAndAdhanView({
       a.pause();
       setAdhanPlaying(false);
     } else {
-      const src = `/api/adhan?muezzin=${muezzin}`;
-      if (!a.src.includes(`muezzin=${muezzin}`)) {
+      const src = getAdhanUrl(muezzin);
+      if (loadedMuezzinRef.current !== muezzin || !a.src) {
         a.src = src;
+        loadedMuezzinRef.current = muezzin;
       }
       a.play()
         .then(() => setAdhanPlaying(true))
         .catch(() => {
-          setAdhanError('تعذر تشغيل الأذان حالياً — جرب التبديل بين صوتي الأذان.');
+          setAdhanError('تعذر تشغيل الأذان حالياً — جرب التبديل بين أصوات الأذان.');
           setAdhanPlaying(false);
         });
     }
   };
 
-  const switchMuezzin = (next: 'mulla' | 'mulla_old' | 'mulla_haram') => {
+  const switchMuezzin = (next: MuezzinId) => {
     setMuezzin(next);
     setAdhanError(null);
     const a = adhanAudioRef.current;
     if (a) {
       a.pause();
-      a.src = `/api/adhan?muezzin=${next}`;
+      a.src = getAdhanUrl(next);
+      loadedMuezzinRef.current = next;
       setAdhanProgress(0);
       setAdhanDuration(0);
       if (adhanPlaying) {
