@@ -2,26 +2,38 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
+import {fileURLToPath} from 'url';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
-export default defineConfig(() => {
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+export default defineConfig(({command}) => {
+  const rawBase =
+    process.env.VITE_BASE_PATH || (command === 'build' ? './' : '/');
+  const basePath =
+    rawBase === './' ? './' : rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
   return {
+    base: basePath,
     plugins: [
       react(),
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        useCredentials: true,
+        base: basePath,
+        scope: basePath,
         includeAssets: [
           'icon.svg',
           'apple-touch-icon.png',
           'pwa-192x192.png',
           'pwa-512x512.png',
           'pwa-maskable-512x512.png',
+          'privacy.html',
         ],
         manifest: {
-          id: '/',
+          id: basePath,
           name: 'نور التلاوة — القرآن الكريم والأذان والتفسير',
           short_name: 'نور التلاوة',
           description:
@@ -29,35 +41,104 @@ export default defineConfig(() => {
           lang: 'ar',
           dir: 'rtl',
           theme_color: '#0F5132',
-          background_color: '#F8F7F4',
+          background_color: '#F7F4EE',
           display: 'standalone',
-          orientation: 'portrait-primary',
-          start_url: '/',
-          scope: '/',
+          orientation: 'any',
+          start_url: basePath,
+          scope: basePath,
           categories: ['books', 'education', 'lifestyle'],
+          prefer_related_applications: false,
+          related_applications: [
+            {
+              platform: 'play',
+              id: 'com.onrender.noor_tilawah.twa',
+              url: 'https://play.google.com/store/apps/details?id=com.onrender.noor_tilawah.twa',
+            },
+          ],
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: `${basePath}pwa-192x192.png`,
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: `${basePath}pwa-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: `${basePath}pwa-maskable-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
             },
           ],
+          shortcuts: [
+            {
+              name: 'المصحف الشريف',
+              short_name: 'المصحف',
+              description: 'قراءة القرآن الكريم بالرسم العثماني والتجويد والتفسير',
+              url: `${basePath}?tab=mushaf`,
+              icons: [
+                {
+                  src: `${basePath}pwa-192x192.png`,
+                  sizes: '192x192',
+                  type: 'image/png',
+                },
+              ],
+            },
+            {
+              name: 'الأذان ومواقيت الصلاة',
+              short_name: 'المواقيت',
+              description: 'مواقيت الصلاة وأذان الحرم المكي واتجاه القبلة',
+              url: `${basePath}?tab=prayers`,
+              icons: [
+                {
+                  src: `${basePath}pwa-192x192.png`,
+                  sizes: '192x192',
+                  type: 'image/png',
+                },
+              ],
+            },
+            {
+              name: 'الأذكار والختمة',
+              short_name: 'الأذكار',
+              description: 'أذكار الصباح والمساء والمسبحة الإلكترونية ومتابع الختمة',
+              url: `${basePath}?tab=ibadah`,
+              icons: [
+                {
+                  src: `${basePath}pwa-192x192.png`,
+                  sizes: '192x192',
+                  type: 'image/png',
+                },
+              ],
+            },
+            {
+              name: 'سياسة الخصوصية',
+              short_name: 'الخصوصية',
+              description: 'سياسة الخصوصية لتطبيق نور التلاوة',
+              url: `${basePath}privacy.html`,
+              icons: [
+                {
+                  src: `${basePath}pwa-192x192.png`,
+                  sizes: '192x192',
+                  type: 'image/png',
+                },
+              ],
+            },
+          ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          skipWaiting: true,
+          clientsClaim: true,
+          cleanupOutdatedCaches: true,
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+          navigateFallback: 'index.html',
+          navigateFallbackDenylist: [/\/\.well-known\//, /\/privacy\.html$/],
+          globPatterns: ['**/*.{js,css,html,ico,png,jpg,jpeg,svg,woff,woff2}'],
+          globIgnores: ['**/.well-known/**', '**/assets/aistudio/**'],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -84,7 +165,7 @@ export default defineConfig(() => {
               },
             },
             {
-              urlPattern: /\/api\/(surah|verses|prayer-times).*/i,
+              urlPattern: /^https:\/\/api\.alquran\.cloud\/v1\/.*/i,
               handler: 'StaleWhileRevalidate',
               options: {
                 cacheName: 'quran-api-cache',
@@ -95,28 +176,60 @@ export default defineConfig(() => {
                 cacheableResponse: {statuses: [0, 200]},
               },
             },
+            {
+              urlPattern: /^https:\/\/api\.aladhan\.com\/v1\/.*/i,
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'aladhan-prayer-cache',
+                networkTimeoutSeconds: 6,
+                expiration: {
+                  maxEntries: 30,
+                  maxAgeSeconds: 60 * 60 * 24,
+                },
+                cacheableResponse: {statuses: [0, 200]},
+              },
+            },
           ],
         },
         devOptions: {
           enabled: true,
-          type: 'classic',
+          type: 'module',
+          suppressWarnings: true,
         },
       }),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Ensures GitHub Pages assets (.nojekyll, .well-known/assetlinks.json, SPA 404.html) exist in dist/
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'github-pages-static-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          if (!fs.existsSync(distDir)) {
+            return;
+          }
+
+          // When building with an absolute GitHub Pages base path (e.g. /<repo>/),
+          // copy index.html to 404.html so SPA deep routes load seamlessly with zero flicker.
+          const indexHtml = path.join(distDir, 'index.html');
+          const fallback404 = path.join(distDir, '404.html');
+          if (basePath.startsWith('/') && fs.existsSync(indexHtml)) {
+            fs.copyFileSync(indexHtml, fallback404);
+          }
+
+          const publicWellKnown = path.resolve(__dirname, 'public/.well-known');
+          const distWellKnown = path.join(distDir, '.well-known');
+          if (fs.existsSync(publicWellKnown)) {
+            fs.cpSync(publicWellKnown, distWellKnown, {
+              recursive: true,
+              force: true,
+            });
+          }
+
+          const publicNoJekyll = path.resolve(__dirname, 'public/.nojekyll');
+          if (fs.existsSync(publicNoJekyll)) {
+            fs.copyFileSync(publicNoJekyll, path.join(distDir, '.nojekyll'));
           }
         },
       },
@@ -127,10 +240,7 @@ export default defineConfig(() => {
       },
     },
     server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };
