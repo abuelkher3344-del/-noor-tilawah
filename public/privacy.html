@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0F5132" />
+    <title>سياسة الخصوصية | Privacy Policy — نور التلاوة (Noor Al-Tilawah)</title>
+    <meta
+      name="description"
+      content="سياسة الخصوصية الرسمية لتطبيق نور التلاوة — القرآن الكريم والأذان والتفسير. تطبيق ساكن يحترم خصوصيتك دون حسابات أو جمع بيانات شخصية أو إعلانات متتبّعة."
+    />
+    <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7f4ee;
+        --surface: #ffffff;
+        --surface-soft: #faf8f4;
+        --border: #e5e0d5;
+        --text: #141311;
+        --muted: #57534e;
+        --emerald: #0f5132;
+        --emerald-dark: #082e1c;
+        --emerald-soft: rgba(15, 81, 50, 0.08);
+        --gold: #c89535;
+        --gold-light: #f3d283;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        line-height: 1.8;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--emerald);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(247, 244, 238, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 12px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        font-family: 'Amiri', Georgia, serif;
+        font-weight: 700;
+        font-size: 1.35rem;
+      }
+
+      .brand:hover {
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .lang-btn {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        padding: 6px 12px;
+        border-radius: 9px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+        transition: all 0.15s ease;
+      }
+
+      .lang-btn:hover {
+        border-color: var(--emerald);
+        color: var(--emerald);
+      }
+
+      .lang-btn.active {
+        background: var(--emerald);
+        border-color: var(--emerald);
+        color: #ffffff;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--emerald-soft);
+        border: 1px solid rgba(15, 81, 50, 0.28);
+        color: var(--emerald);
+        padding: 6px 14px;
+        border-radius: 9px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        transition: all 0.15s ease;
+      }
+
+      .back-btn:hover {
+        background: var(--emerald);
+        color: #ffffff;
+        text-decoration: none;
+      }
+
+      main {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+
+      .hero-card {
+        background: linear-gradient(145deg, #0f5132 0%, #082e1c 100%);
+        color: #ffffff;
+        border-radius: 22px;
+        padding: 30px 28px;
+        margin-bottom: 28px;
+        border: 1px solid #0b3c25;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(243, 210, 131, 0.16);
+        border: 1px solid rgba(243, 210, 131, 0.4);
+        color: var(--gold-light);
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-family: 'Amiri', Georgia, serif;
+        font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+        color: #ffffff;
+        line-height: 1.3;
+      }
+
+      .meta {
+        font-size: 0.85rem;
+        color: rgba(236, 253, 245, 0.88);
+        margin: 0;
+      }
+
+      .highlights {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      .highlight-item {
+        background: rgba(0, 0, 0, 0.22);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px;
+        padding: 16px;
+      }
+
+      .highlight-item strong {
+        display: block;
+        color: var(--gold-light);
+        font-size: 0.9rem;
+        margin-bottom: 4px;
+      }
+
+      .highlight-item span {
+        font-size: 0.83rem;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      section.policy-doc {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 28px;
+        margin-bottom: 28px;
+      }
+
+      section.policy-doc[dir='ltr'] {
+        direction: ltr;
+        text-align: left;
+      }
+
+      section.policy-doc[dir='rtl'] {
+        direction: rtl;
+        text-align: right;
+      }
+
+      .doc-header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 16px;
+        margin-bottom: 22px;
+      }
+
+      .doc-header h2 {
+        margin: 0 0 6px;
+        font-family: 'Amiri', Georgia, serif;
+        font-size: 1.55rem;
+        color: var(--emerald);
+      }
+
+      .doc-header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .clause {
+        margin-bottom: 22px;
+      }
+
+      .clause:last-child {
+        margin-bottom: 0;
+      }
+
+      .clause h3 {
+        margin: 0 0 8px;
+        font-size: 1.03rem;
+        color: var(--text);
+      }
+
+      .clause p,
+      .clause li {
+        color: #292524;
+        font-size: 0.92rem;
+        margin: 0 0 8px;
+      }
+
+      .clause ul {
+        margin: 8px 0 0;
+        padding-inline-start: 22px;
+      }
+
+      .code-pill {
+        display: inline-block;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        padding: 1px 7px;
+        border-radius: 6px;
+        color: var(--emerald);
+        direction: ltr;
+      }
+
+      .hero-card .code-pill {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.22);
+        color: var(--gold-light);
+      }
+
+      footer {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./">
+          <img src="./pwa-192x192.png" alt="نور التلاوة" />
+          <span>نور التلاوة · Noor Al-Tilawah</span>
+        </a>
+
+        <div class="controls">
+          <button type="button" class="lang-btn active" data-mode="both" onclick="setMode('both')">
+            العربية + English
+          </button>
+          <button type="button" class="lang-btn" data-mode="ar" onclick="setMode('ar')">
+            العربية
+          </button>
+          <button type="button" class="lang-btn" data-mode="en" onclick="setMode('en')">
+            English
+          </button>
+          <a class="back-btn" href="./">العودة للمصحف · Back to App</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero-card">
+        <div class="badge">احترام كامل للخصوصية · 100% Privacy-First Quran App</div>
+        <h1>سياسة الخصوصية | Privacy Policy</h1>
+        <p class="meta">
+          التطبيق: <strong>نور التلاوة — القرآن الكريم والأذان والتفسير (Noor Al-Tilawah)</strong> ·
+          الحزمة: <span class="code-pill">io.github.abuelkher3344_del.twa</span> · آخر تحديث: ديسمبر 2026 / December 2026
+        </p>
+
+        <div class="highlights">
+          <div class="highlight-item">
+            <strong>لا حسابات ولا جمع بيانات شخصية</strong>
+            <span>استخدم المصحف والتلاوات والأذكار ومواقيت الصلاة فوراً دون تسجيل دخول أو جمع اسمك أو بريدك أو رقم هاتفك.</span>
+          </div>
+          <div class="highlight-item">
+            <strong>تخزين محلي آمن على جهازك</strong>
+            <span>علاماتك المرجعية وتقدّم الختمة وعدّاد المسبحة ومدينتك المختارة تُحفظ محلياً فقط داخل جهازك.</span>
+          </div>
+          <div class="highlight-item">
+            <strong>موقع GPS اختياري تماماً</strong>
+            <span>يُستخدم فقط عند طلبك اليدوي لحساب اتجاه القبلة ومواقيت الصلاة دون تتبّع أو تخزين على أي خادم.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARABIC PRIVACY POLICY -->
+      <section id="ar" class="policy-doc" dir="rtl" lang="ar">
+        <div class="doc-header">
+          <h2>سياسة الخصوصية — تطبيق نور التلاوة (القرآن الكريم والأذان والتفسير)</h2>
+          <p>نلتزم بحماية خصوصيتك ووضوح تعامل تطبيق نور التلاوة مع بياناتك على أجهزة أندرويد (Google Play) والويب (PWA).</p>
+        </div>
+
+        <div class="clause">
+          <h3>1. مقدمة ونطاق السياسة</h3>
+          <p>
+            توضّح هذه السياسة كيفية تعامل تطبيق <strong>نور التلاوة — القرآن الكريم والأذان والتفسير</strong>
+            (معرّف حزمة أندرويد: <span class="code-pill">io.github.abuelkher3344_del.twa</span>) مع معلوماتك عند استخدامه عبر
+            متجر Google Play أو عبر المتصفح كتطبيق ويب تقدمي (PWA). يعمل التطبيق بالكامل كواجهة أمامية مستقلة
+            (Static Frontend) دون أي خادم خلفي يجمع أو يخزّن بيانات المستخدمين.
+          </p>
+        </div>
+
+        <div class="clause">
+          <h3>2. عدم جمع البيانات الشخصية وعدم اشتراط حساب</h3>
+          <ul>
+            <li>لا يطلب التطبيق إنشاء حساب أو تسجيل دخول، ولا يجمع اسمك أو بريدك الإلكتروني أو رقم هاتفك أو جهات اتصالك أو صورك.</li>
+            <li>لا نقوم ببناء ملفات تعريف شخصية أو تتبّع سلوك المستخدمين أو قراءاتهم القرآنية على خوادمنا.</li>
+          </ul>
+        </div>
+
+        <div class="clause">
+          <h3>3. الموقع الجغرافي الاختياري (GPS) لمواقيت الصلاة واتجاه القبلة</h3>
+          <ul>
+            <li>إذن الموقع الجغرافي <strong>اختياري بالكامل</strong>؛ يمكنك اختيار مدينتك يدوياً من قائمة المدن العربية والعالمية دون منح إذن الموقع مطلقاً.</li>
+            <li>عند ضغطك اختيارياً على زر «تحديد موقعي (GPS)»، تُستخدم إحداثياتك لحظياً فقط لحساب اتجاه القبلة محلياً على جهازك وجلب مواقيت الصلاة الدقيقة لموقعك عبر واجهة <span class="code-pill">AlAdhan API</span>.</li>
+            <li><strong>لا يتم</strong> حفظ موقعك الجغرافي على أي خادم خاص بالمطور، ولا يتم تتبّع موقعك في الخلفية أو مشاركته مع أي جهات إعلانية.</li>
+          </ul>
+        </div>
+
+        <div class="clause">
+          <h3>4. التخزين المحلي والعمل دون اتصال (Local Storage &amp; PWA Cache)</h3>
+          <p>
+            لتقديم تجربة سلسة وسريعة حتى عند ضعف الاتصال أو انقطاعه، يحفظ التطبيق تفضيلاتك محلياً على جهازك فقط عبر
+            <span class="code-pill">localStorage</span> وذاكرة التخزين المؤقت للمتصفح (<span class="code-pill">Service Worker Cache</span>)، وتشمل:
+          </p>
+          <ul>
+            <li>آخر سورة قرأتها والعلامات المرجعية للآيات (Bookmarks).</li>
+            <li>تقدّم ختمة القرآن الكريم (30 جزءاً) وعدد تسبيحات المسبحة الإلكترونية.</li>
+            <li>المدينة المختارة وطريقة حساب مواقيت الصلاة ونسخة مخبأة محلياً من السور والمواقيت التي قمت بفتحها.</li>
+          </ul>
+        </div>
+
+        <div class="clause">
+          <h3>5. خدمات المحتوى القرآني والصوتي العامة (Third-Party Islamic APIs)</h3>
+          <p>
+            يتصل جهازك مباشرةً عبر بروتوكول HTTPS الآمن بمصادر إسلامية وعامة موثوقة لعرض النص القرآني والتلاوات والمواقيت دون وسيط:
+          </p>
+          <ul>
+            <li><span class="code-pill">api.alquran.cloud</span> — لجلب النص القرآني بالرسم العثماني وترميز التجويد الملون والتفسير الميسر وتفسير الجلالين.</li>
+            <li><span class="code-pill">everyayah.com</span> — لتشغيل التلاوات الصوتية الآية تلو الآية بصوت 18 قارئاً.</li>
+            <li><span class="code-pill">archive.org</span> — لتشغيل تسجيلات أذان المسجد الحرام بصوت الشيخ علي أحمد ملا.</li>
+            <li><span class="code-pill">api.aladhan.com</span> — لجلب مواقيت الصلاة اليومية والتقويم الهجري.</li>
+            <li><span class="code-pill">fonts.googleapis.com</span> — لتحميل خطوط المصحف العثماني والخط العربي الواضح.</li>
+          </ul>
+          <p>
+            تُرسل لهذه الخدمات الطلبات التقنية الضرورية فقط (مثل رقم السورة أو المدينة أو إحداثيات الصلاة عند طلبك)، دون إرسال أي بيانات تعريف شخصية.
+          </p>
+        </div>
+
+        <div class="clause">
+          <h3>6. عدم بيع البيانات وعدم وجود متتبّعات إعلانية</h3>
+          <ul>
+            <li><strong>نحن لا نبيع ولا نؤجر ولا نشارك بياناتك</strong> مع أي طرف ثالث أو شركات تسويق أو وسطاء بيانات.</li>
+            <li>لا يتضمن التطبيق شبكات إعلانية متتبّعة أو ملفات تعريف ارتباط تسويقية عابرة للمواقع.</li>
+          </ul>
+        </div>
+
+        <div class="clause">
+          <h3>7. الأذونات المطلوبة على الجهاز</h3>
+          <ul>
+            <li><strong>الاتصال بالإنترنت:</strong> لتنزيل السور الكريمة، وتشغيل التلاوات الصوتية والأذان، وتحديث مواقيت الصلاة.</li>
+            <li><strong>الموقع الجغرافي (اختياري):</strong> فقط عند طلبك اليدوي لتحديد مواقيت الصلاة والقبلة حسب موقعك.</li>
+            <li><strong>الاهتزاز الخفيف (Vibration):</strong> اختياري لتجربة مريحة عند استخدام عداد المسبحة الإلكترونية.</li>
+          </ul>
+        </div>
+
+        <div class="clause">
+          <h3>8. ملاءمة التطبيق للعائلة وخصوصية الأطفال</h3>
+          <p>
+            تطبيق <strong>نور التلاوة</strong> هو تطبيق ديني وتعليمي آمن للقرآن الكريم والأذكار، مناسب لجميع أفراد الأسرة والأطفال،
+            ولا يجمع عن قصد أو بغير قصد أي معلومات شخصية من الأطفال دون سن 13 عاماً (أو السن القانوني المعمول به في بلدك).
+          </p>
+        </div>
+
+        <div class="clause">
+          <h3>9. حقوقك والتحكم في حذف البيانات</h3>
+          <p>
+            لأن جميع بياناتك وتفضيلاتك محفوظة محلياً على جهازك فقط، يمكنك مسحها بالكامل في أي لحظة عبر إعدادات جهاز أندرويد:
+            (الإعدادات ← التطبيقات ← نور التلاوة ← التخزين ← مسح البيانات / Clear Storage) أو عبر مسح بيانات الموقع من متصفحك.
+          </p>
+        </div>
+
+        <div class="clause">
+          <h3>10. التعديلات والتواصل مع المطور</h3>
+          <p>
+            قد نقوم بتحديث سياسة الخصوصية هذه عند إضافة ميزات جديدة، وسيظهر تاريخ آخر تحديث دائماً في أعلى الصفحة.
+            لأي استفسار يتعلق بالخصوصية أو التطبيق، يمكنك التواصل مع المطور عبر صفحة GitHub الرسمية:
+            <a href="https://github.com/abuelkher3344-del" target="_blank" rel="noopener noreferrer">github.com/abuelkher3344-del</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ENGLISH PRIVACY POLICY -->
+      <section id="en" class="policy-doc" dir="ltr" lang="en">
+        <div class="doc-header">
+          <h2>Privacy Policy — Noor Al-Tilawah (Holy Quran, Adhan &amp; Tafsir)</h2>
+          <p>We are committed to protecting your privacy and maintaining complete transparency about how Noor Al-Tilawah operates on Android (Google Play) and the Web (PWA).</p>
+        </div>
+
+        <div class="clause">
+          <h3>1. Overview &amp; Scope</h3>
+          <p>
+            This Privacy Policy explains how <strong>Noor Al-Tilawah — Holy Quran, Adhan &amp; Tafsir</strong>
+            (Android Package ID: <span class="code-pill">io.github.abuelkher3344_del.twa</span>) handles data when used via
+            Google Play or as a Progressive Web App (PWA). Noor Al-Tilawah operates as a <strong>100% Static Frontend</strong>
+            application with no proprietary backend servers collecting or storing user information.
+          </p>
+        </div>
+
+        <div class="clause">
+          <h3>2. No Personal Data Collection &amp; No User Accounts</h3>
+          <ul>
+            <li>No sign-up, account creation, or login is required.</li>
+            <li>We do not collect your name, email address, phone number, contacts, photos, or personal identifiers.</li>
+            <li>We do not build behavioral profiles or track your Quran reading history on external servers.</li>
+          </ul>
+        </div>
+
+        <div class="clause">
+          <h3>3. Optional Geolocation (GPS) for Prayer Times &amp; Qibla</h3>
+          <ul>
+            <li>Location access is <strong>100% optional</strong>. You can manually select any city from the built-in city list without ever granting location permission.</li>
+            <li>Only when you explicitly tap <em>“Locate me (GPS)”</em> are your coordinates used in real time to calculate the Qibla direction locally on your device and fetch accurate prayer times from the public <span class="code-pill">AlAdhan API</span>.</li>
+            <li>Your location is <strong>never stored on any developer server, never tracked in the background, and never shared with advertisers</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="clause">
+          <h3>4. Local On-Device Storage &amp; Offline Caching</h3>
+          <p>
+            To keep your reading experience fast and available offline, preferences and personal worship progress are stored strictly on your device using
+            <span class="code-pill">localStorage</span> and standard <span class="code-pill">Service Worker Cache</span>:
+          </p>
+          <ul>
+            <li>Last read Surah and saved verse bookmarks.</li>
+            <li>30-Juz Khatmah progress and Digital Tasbih counter totals.</li>
+            <li>Selected city, prayer calculation method, and locally cached Surahs and daily prayer timings.</li>
+          </ul>
+        </div>
+
+        <div class="clause">
+          <h3>5. Public Islamic Content &amp; Audio Services</h3>
+          <p>
+            Your device connects directly over HTTPS to established public Islamic knowledge and audio providers solely to retrieve Quranic content and prayer times:
+          </p>
+          <ul>
+            <li><span class="code-pill">api.alquran.cloud</span> — Uthmani Quran script, color-coded Tajweed markup, Tafsir Al-Muyassar, and Tafsir Al-Jalalayn.</li>
+            <li><span class="code-pill">everyayah.com</span> — Verse-by-verse Quran audio recitations by 18 renowned reciters.</li>
+            <li><span class="code-pill">archive.org</span> — Al-Masjid Al-Haram (Makkah) Adhan audio recordings by Sheikh Ali Ahmed Mulla.</li>
+            <li><span class="code-pill">api.aladhan.com</span> — Daily prayer times and Hijri calendar dates.</li>
+            <li><span class="code-pill">fonts.googleapis.com</span> — Arabic &amp; Uthmani Quran web fonts.</li>
+          </ul>
+          <p>
+            Only standard technical parameters required to serve the requested Surah, audio file, or prayer schedule are transmitted; no user identities are sent.
+          </p>
+        </div>
+
+        <div class="clause">
+          <h3>6. No Data Selling &amp; No Ad Tracking SDKs</h3>
+          <ul>
+            <li><strong>We never sell, rent, trade, or share user data</strong> with third parties or data brokers.</li>
+            <li>Noor Al-Tilawah does not include third-party advertising trackers or cross-site marketing cookies.</li>
+          </ul>
+        </div>
+
+        <div class="clause">
+          <h3>7. Device Permissions</h3>
+          <ul>
+            <li><strong>Internet Access:</strong> Required to stream Quran audio recitations, Makkah Adhan audio, and fetch Surahs and prayer times.</li>
+            <li><strong>Location (Optional):</strong> Requested only if you tap the GPS button to compute local prayer timings and Qibla direction.</li>
+            <li><strong>Vibration (Optional):</strong> Used for gentle haptic feedback when tapping the Digital Tasbih counter.</li>
+          </ul>
+        </div>
+
+        <div class="clause">
+          <h3>8. Children's Privacy &amp; Family Safety</h3>
+          <p>
+            Noor Al-Tilawah is a safe, educational Quran and Islamic worship app suitable for users of all ages, including children and families.
+            We do not knowingly collect any personal data from children under 13 (or the applicable digital age of consent in your region).
+          </p>
+        </div>
+
+        <div class="clause">
+          <h3>9. Your Rights &amp; Data Deletion</h3>
+          <p>
+            Because all progress and settings live solely on your device, you have complete control and can delete all app data at any time via
+            Android Settings &rarr; Apps &rarr; Noor Al-Tilawah &rarr; Storage &rarr; Clear Storage (or by clearing site data in your web browser).
+          </p>
+        </div>
+
+        <div class="clause">
+          <h3>10. Policy Updates &amp; Contact</h3>
+          <p>
+            We may update this Privacy Policy whenever app capabilities evolve; the latest update date is always displayed at the top of this page.
+            For privacy inquiries or support, please reach out via the developer's official GitHub profile:
+            <a href="https://github.com/abuelkher3344-del" target="_blank" rel="noopener noreferrer">github.com/abuelkher3344-del</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 نور التلاوة — Noor Al-Tilawah. جميع الحقوق محفوظة · All rights reserved.</span>
+      <a href="./">العودة إلى نور التلاوة · Return to Noor Al-Tilawah</a>
+    </footer>
+
+    <script>
+      function setMode(mode) {
+        var ar = document.getElementById('ar');
+        var en = document.getElementById('en');
+        var btns = document.querySelectorAll('.lang-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i].getAttribute('data-mode') === mode);
+        }
+        if (mode === 'ar') {
+          ar.classList.remove('hidden');
+          en.classList.add('hidden');
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+        } else if (mode === 'en') {
+          ar.classList.add('hidden');
+          en.classList.remove('hidden');
+          document.documentElement.lang = 'en';
+          document.documentElement.dir = 'ltr';
+        } else {
+          ar.classList.remove('hidden');
+          en.classList.remove('hidden');
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+        }
+      }
+    </script>
+  </body>
+</html>

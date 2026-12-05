@@ -24,14 +24,7 @@ export default defineConfig(({command}) => {
         registerType: 'autoUpdate',
         base: basePath,
         scope: basePath,
-        includeAssets: [
-          'icon.svg',
-          'apple-touch-icon.png',
-          'pwa-192x192.png',
-          'pwa-512x512.png',
-          'pwa-maskable-512x512.png',
-          'privacy.html',
-        ],
+        includeAssets: [],
         manifest: {
           id: basePath,
           name: 'نور التلاوة — القرآن الكريم والأذان والتفسير',
@@ -51,8 +44,8 @@ export default defineConfig(({command}) => {
           related_applications: [
             {
               platform: 'play',
-              id: 'com.onrender.noor_tilawah.twa',
-              url: 'https://play.google.com/store/apps/details?id=com.onrender.noor_tilawah.twa',
+              id: 'io.github.abuelkher3344_del.twa',
+              url: 'https://play.google.com/store/apps/details?id=io.github.abuelkher3344_del.twa',
             },
           ],
           icons: [
@@ -138,7 +131,7 @@ export default defineConfig(({command}) => {
           navigateFallback: 'index.html',
           navigateFallbackDenylist: [/\/\.well-known\//, /\/privacy\.html$/],
           globPatterns: ['**/*.{js,css,html,ico,png,jpg,jpeg,svg,woff,woff2}'],
-          globIgnores: ['**/.well-known/**', '**/assets/aistudio/**'],
+          globIgnores: ['**/.well-known/**', '**/assets/aistudio/**', '404.html'],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
