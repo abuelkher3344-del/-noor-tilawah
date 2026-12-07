@@ -1,6 +1,8 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "io.github.abuelkher3344_del.twa",
@@ -10,6 +12,7 @@
         "B0:B3:03:7B:0C:43:AA:14:30:7C:12:17:CA:35:EA:1E:A8:25:B2:82:A2:76:DF:77:1B:5A:EC:6A:7C:6A:F3:73",
         "B0:B3:03:7B:0C:48:AA:14:38:7C:12:17:CA:36:EA:1E:AB:26:B2:82:A2:76:DF:77:1B:5A:EC:6A:7C:0A:F3:73"
       ]
-    }
+    },
+    "_google_play_sha256_ready_slot": "PASTE_GOOGLE_PLAY_APP_SIGNING_SHA256_INTO_sha256_cert_fingerprints_ABOVE"
   }
 ]
